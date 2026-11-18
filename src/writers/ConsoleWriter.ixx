@@ -6,10 +6,10 @@ import std;
 namespace cppism::logging::writers {
 
 export class ConsoleWriter : public Writer {
-  void write(
-      LogLevel level,
-      const std::string_view &message
-  ) const override;
+    void write(
+        LogLevel level,
+        const std::string_view &message
+    ) const override;
 };
 
 }
