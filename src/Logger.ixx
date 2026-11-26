@@ -12,9 +12,13 @@ namespace cppism::logging {
 export class Logger {
     Mdc _mdc;
     std::shared_ptr<Writer> _writer;
+    LogLevel _logLevel;
 
   public:
-    explicit Logger(std::shared_ptr<Writer> writer);
+    explicit Logger(
+        std::shared_ptr<Writer> writer,
+        LogLevel logLevel = LogLevel::Trace
+    );
 
     [[nodiscard]]
     Mdc &mdc();
@@ -28,7 +32,8 @@ export class Logger {
     log(const LogLevel level,
         const std::format_string<TArgs...> &message,
         TArgs &&...args) const {
-        write(level, std::format(message, std::forward<TArgs>(args)...));
+        if (level >= _logLevel)
+            write(level, std::format(message, std::forward<TArgs>(args)...));
     }
 
     void debug(std::string_view const &message) const;
@@ -39,6 +44,16 @@ export class Logger {
         TArgs &&...args
     ) const {
         log(LogLevel::Debug, message, std::forward<TArgs>(args)...);
+    }
+
+    void trace(std::string_view const &message) const;
+
+    template <typename... TArgs>
+    void trace(
+        const std::format_string<TArgs...> &message,
+        TArgs &&...args
+    ) const {
+        log(LogLevel::Trace, message, std::forward<TArgs>(args)...);
     }
 
     void info(std::string_view const &message) const;

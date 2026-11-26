@@ -5,6 +5,7 @@ import std;
 namespace cppism::logging {
 
 export enum class LogLevel : std::uint8_t {
+    Trace,
     Debug,
     Info,
     Warning,
@@ -65,6 +66,8 @@ struct std::formatter<LogLevel, char> {
 
     static constexpr std::string_view getString(const LogLevel level) {
         switch (level) {
+            case LogLevel::Trace:
+                return "TRACE";
             case LogLevel::Debug:
                 return "DEBUG";
             case LogLevel::Info:
