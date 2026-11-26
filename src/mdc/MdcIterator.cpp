@@ -2,17 +2,31 @@ module cppism.logging;
 
 namespace cppism::logging::mdc {
 
-MdcIterator::MdcIterator(std::shared_ptr<MdcNode> node) :
-    current(std::move(node)) {
+MdcIterator::Position::Position(
+    std::shared_ptr<MdcEntry> entry,
+    std::shared_ptr<Position> next
+) :
+    entry(std::move(entry)),
+    next(std::move(next)) {
 }
 
-const MdcNode &MdcIterator::operator*() const {
-    return *current;
+MdcIterator::MdcIterator(std::shared_ptr<MdcNode> node) :
+    current(nullptr) {
+    for (; node != nullptr; node = node->parent)
+        current = std::make_shared<Position>(node, std::move(current));
+}
+
+const MdcEntry &MdcIterator::operator*() const {
+    return *current->entry;
 }
 
 MdcIterator &MdcIterator::operator++() {
-    current = current->parent;
+    current = current->next;
     return *this;
+}
+
+void MdcIterator::operator++(int) {
+    current = current->next;
 }
 
 bool MdcIterator::operator==(std::default_sentinel_t) const {

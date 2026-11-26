@@ -21,6 +21,8 @@ export class Mdc {
     void
     put(std::string key,
         std::string value);
+
+    void put(std::initializer_list<std::pair<std::string, std::string>> entries);
 };
 
 }

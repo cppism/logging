@@ -1,13 +1,12 @@
 export module cppism.logging:mdc.MdcNode;
+import :mdc.MdcEntry;
 
 import std;
 
 namespace cppism::logging::mdc {
 
-export struct MdcNode {
+struct MdcNode : public MdcEntry {
     std::shared_ptr<MdcNode> parent;
-    std::string key;
-    std::string value;
 
     MdcNode(
         std::shared_ptr<MdcNode> parent,

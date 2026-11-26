@@ -7,9 +7,8 @@ MdcNode::MdcNode(
     std::string key,
     std::string value
 ) :
-    parent(std::move(parent)),
-    key(std::move(key)),
-    value(std::move(value)) {
+    MdcEntry(std::move(key), std::move(value)),
+    parent(std::move(parent)) {
 }
 
 }

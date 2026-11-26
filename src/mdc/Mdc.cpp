@@ -21,4 +21,9 @@ void Mdc::put(
     _node = std::make_shared<MdcNode>(std::move(_node), std::move(key), std::move(value));
 }
 
+void Mdc::put(const std::initializer_list<std::pair<std::string, std::string>> entries) {
+    for (auto const &[key, value] : entries)
+        put(key, value);
+}
+
 }

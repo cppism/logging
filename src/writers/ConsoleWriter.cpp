@@ -1,5 +1,7 @@
 module cppism.logging;
 
+using cppism::logging::mdc::MdcEntry;
+
 namespace cppism::logging::writers {
 
 void ConsoleWriter::write(
@@ -9,10 +11,10 @@ void ConsoleWriter::write(
 ) {
     std::ostream &stream(level == LogLevel::Error ? std::cerr : std::cout);
     stream << std::format("{:%T} {:<}", getTimePoint(), level) << " ";
-    for (const auto &node : mdc) {
-        stream << node.key;
+    for (const MdcEntry &entry : mdc) {
+        stream << entry.key;
         stream << '=';
-        stream << node.value;
+        stream << entry.value;
         stream << ' ';
     }
     stream << message << std::endl;
