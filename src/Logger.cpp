@@ -3,7 +3,12 @@ module cppism.logging;
 namespace cppism::logging {
 
 Logger::Logger(std::shared_ptr<Writer> writer) :
+    _mdc(),
     _writer(std::move(writer)) {
+}
+
+Mdc &Logger::mdc() {
+    return _mdc;
 }
 
 void Logger::log(
@@ -33,7 +38,7 @@ void Logger::write(
     LogLevel level,
     const std::string_view &message
 ) const {
-    _writer->write(level, message);
+    _writer->write(level, _mdc, message);
 }
 
 }

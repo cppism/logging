@@ -8,8 +8,9 @@ namespace cppism::logging::writers {
 export class ConsoleWriter : public Writer {
     void write(
         LogLevel level,
+        const Mdc &mdc,
         const std::string_view &message
-    ) const override;
+    ) override;
 };
 
 }

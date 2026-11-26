@@ -1,17 +1,23 @@
 export module cppism.logging:Logger;
+import :mdc.Mdc;
 import :writers.Writer;
 
 import std;
 
+using cppism::logging::mdc::Mdc;
 using cppism::logging::writers::Writer;
 
 namespace cppism::logging {
 
 export class Logger {
+    Mdc _mdc;
     std::shared_ptr<Writer> _writer;
 
   public:
     explicit Logger(std::shared_ptr<Writer> writer);
+
+    [[nodiscard]]
+    Mdc &mdc();
 
     void
     log(LogLevel level,
