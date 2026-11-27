@@ -10,15 +10,26 @@ using cppism::logging::writers::Writer;
 namespace cppism::logging {
 
 export class Logger {
+    friend class LoggerBuilder;
+
     Mdc _mdc;
     std::shared_ptr<Writer> _writer;
     LogLevel _logLevel;
+
+    Logger(
+        Mdc mdc,
+        std::shared_ptr<Writer> writer,
+        LogLevel logLevel
+    );
 
   public:
     explicit Logger(
         std::shared_ptr<Writer> writer,
         LogLevel logLevel = LogLevel::Trace
     );
+
+    [[nodiscard]]
+    LogLevel logLevel() const;
 
     [[nodiscard]]
     Mdc &mdc();

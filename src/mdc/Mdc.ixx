@@ -18,6 +18,8 @@ export class Mdc {
     [[nodiscard]]
     static std::default_sentinel_t end();
 
+    void reset();
+
     void
     put(std::string key,
         std::string value);

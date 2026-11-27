@@ -3,12 +3,24 @@ module cppism.logging;
 namespace cppism::logging {
 
 Logger::Logger(
+    Mdc mdc,
     std::shared_ptr<Writer> writer,
     const LogLevel logLevel
 ) :
-    _mdc(),
+    _mdc(std::move(mdc)),
     _writer(std::move(writer)),
     _logLevel(logLevel) {
+}
+
+Logger::Logger(
+    std::shared_ptr<Writer> writer,
+    const LogLevel logLevel
+) :
+    Logger(Mdc(), std::move(writer), logLevel) {
+}
+
+LogLevel Logger::logLevel() const {
+    return _logLevel;
 }
 
 Mdc &Logger::mdc() {

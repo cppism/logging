@@ -14,6 +14,10 @@ std::default_sentinel_t Mdc::end() {
     return std::default_sentinel;
 }
 
+void Mdc::reset() {
+    _node.reset();
+}
+
 void Mdc::put(
     std::string key,
     std::string value
