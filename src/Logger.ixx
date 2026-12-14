@@ -1,11 +1,11 @@
 export module cppism.logging:Logger;
 import :mdc.Mdc;
-import :writers.Writer;
+import :sinks.Sink;
 
 import std;
 
 using cppism::logging::mdc::Mdc;
-using cppism::logging::writers::Writer;
+using cppism::logging::sinks::Sink;
 
 namespace cppism::logging {
 
@@ -13,18 +13,18 @@ export class Logger {
     friend class LoggerBuilder;
 
     Mdc _mdc;
-    std::shared_ptr<Writer> _writer;
+    std::shared_ptr<Sink> _sink;
     LogLevel _logLevel;
 
     Logger(
         Mdc mdc,
-        std::shared_ptr<Writer> writer,
+        std::shared_ptr<Sink> sink,
         LogLevel logLevel
     );
 
   public:
     explicit Logger(
-        std::shared_ptr<Writer> writer,
+        std::shared_ptr<Sink> sink,
         LogLevel logLevel = LogLevel::Trace
     );
 

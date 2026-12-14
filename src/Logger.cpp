@@ -4,19 +4,19 @@ namespace cppism::logging {
 
 Logger::Logger(
     Mdc mdc,
-    std::shared_ptr<Writer> writer,
+    std::shared_ptr<Sink> sink,
     const LogLevel logLevel
 ) :
     _mdc(std::move(mdc)),
-    _writer(std::move(writer)),
+    _sink(std::move(sink)),
     _logLevel(logLevel) {
 }
 
 Logger::Logger(
-    std::shared_ptr<Writer> writer,
+    std::shared_ptr<Sink> sink,
     const LogLevel logLevel
 ) :
-    Logger(Mdc(), std::move(writer), logLevel) {
+    Logger(Mdc(), std::move(sink), logLevel) {
 }
 
 LogLevel Logger::logLevel() const {
@@ -59,7 +59,7 @@ void Logger::write(
     const LogLevel level,
     const std::string_view &message
 ) const {
-    _writer->write(level, _mdc, message);
+    _sink->write(level, _mdc, message);
 }
 
 }

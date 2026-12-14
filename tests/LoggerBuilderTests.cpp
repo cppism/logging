@@ -7,9 +7,10 @@ import cppism.logging;
 using cppism::logging::Logger;
 using cppism::logging::LoggerBuilder;
 using cppism::logging::LogLevel;
+using cppism::logging::formats::Text;
 using cppism::logging::mdc::Mdc;
 using cppism::logging::mdc::MdcIterator;
-using cppism::logging::writers::ConsoleWriter;
+using cppism::logging::sinks::Terminal;
 
 namespace {
 
@@ -18,7 +19,7 @@ TEST(
     Clone
 ) {
     constexpr LogLevel logLevel(LogLevel::Warning);
-    Logger proto(std::make_shared<ConsoleWriter>(), logLevel);
+    Logger proto(std::make_shared<Terminal>(std::make_shared<Text>()), logLevel);
     proto.mdc().put("key", "value");
 
     Logger copy(LoggerBuilder(proto).build());

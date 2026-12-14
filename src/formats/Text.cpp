@@ -2,15 +2,16 @@ module cppism.logging;
 
 using cppism::logging::mdc::MdcEntry;
 
-namespace cppism::logging::writers {
+namespace cppism::logging::formats {
 
-void ConsoleWriter::write(
-    LogLevel level,
+void Text::print(
+    std::ostream &stream,
+    const LogLevel level,
+    const TimePoint &timePoint,
     const Mdc &mdc,
     const std::string_view &message
 ) {
-    std::ostream &stream(level == LogLevel::Error ? std::cerr : std::cout);
-    stream << std::format("{:%T} {:<}", getTimePoint(), level) << " ";
+    stream << std::format("{:%T} {:<}", timePoint, level) << " ";
     for (const MdcEntry &entry : mdc) {
         stream << entry.key;
         stream << '=';

@@ -7,28 +7,29 @@ namespace cppism::logging {
 
 export class LoggerBuilder {
     Mdc _mdc;
-    std::shared_ptr<Writer> _writer;
+    std::shared_ptr<Sink> _sink;
+    std::shared_ptr<Format> _format;
     LogLevel _logLevel;
 
     LoggerBuilder(
         Mdc mdc,
-        std::shared_ptr<Writer> writer,
+        std::shared_ptr<Sink> sink,
         LogLevel logLevel
     );
 
   public:
-    explicit LoggerBuilder(std::shared_ptr<Writer> writer);
+    explicit LoggerBuilder(std::shared_ptr<Sink> sink);
 
     explicit LoggerBuilder(const Logger &proto);
 
     [[nodiscard]]
     Logger build() const;
 
-    LoggerBuilder &withMdc(const std::function<void(Mdc &)> &block);
-
-    LoggerBuilder &withWriter(std::shared_ptr<Writer> writer);
-
     LoggerBuilder &withLogLevel(LogLevel logLevel);
+
+    LoggerBuilder &withSink(std::shared_ptr<Sink> sink);
+
+    LoggerBuilder &withMdc(const std::function<void(Mdc &)> &block);
 };
 
 }
