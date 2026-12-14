@@ -27,6 +27,10 @@ Mdc &Logger::mdc() {
     return _mdc;
 }
 
+const Mdc &Logger::mdc() const {
+    return _mdc;
+}
+
 void Logger::log(
     const LogLevel level,
     const std::string_view &message

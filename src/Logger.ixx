@@ -28,11 +28,19 @@ export class Logger {
         LogLevel logLevel = LogLevel::Trace
     );
 
+    template <std::derived_from<Sink> TSink, std::derived_from<Format> TFormat>
+    static constexpr Logger of(LogLevel level = LogLevel::Trace) {
+        return Logger(std::make_shared<TSink>(std::make_shared<TFormat>()), level);
+    }
+
     [[nodiscard]]
     LogLevel logLevel() const;
 
     [[nodiscard]]
     Mdc &mdc();
+
+    [[nodiscard]]
+    const Mdc &mdc() const;
 
     void
     log(LogLevel level,

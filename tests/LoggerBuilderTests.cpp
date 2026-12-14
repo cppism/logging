@@ -19,7 +19,7 @@ TEST(
     Clone
 ) {
     constexpr LogLevel logLevel(LogLevel::Warning);
-    Logger proto(std::make_shared<Terminal>(std::make_shared<Text>()), logLevel);
+    Logger proto(Logger::of<Terminal, Text>(logLevel));
     proto.mdc().put("key", "value");
 
     Logger copy(LoggerBuilder(proto).build());
