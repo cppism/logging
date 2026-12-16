@@ -44,7 +44,7 @@ void Logger::trace(const std::string_view &message) const {
 }
 
 void Logger::debug(const std::string_view &message) const {
-    log(LogLevel::Trace, message);
+    log(LogLevel::Debug, message);
 }
 
 void Logger::info(const std::string_view &message) const {

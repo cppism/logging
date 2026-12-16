@@ -26,7 +26,7 @@ class SinkMock : public Sink {
 };
 
 TEST(
-    LoggerTests,
+    LoggerTest,
     CallsSink
 ) {
     constexpr LogLevel logLevel(LogLevel::Info);
@@ -40,7 +40,7 @@ TEST(
 }
 
 TEST(
-    LoggerTests,
+    LoggerTest,
     RespectsLogLevel
 ) {
     constexpr std::string_view message("message");

@@ -10,7 +10,7 @@ using cppism::logging::mdc::MdcIterator;
 namespace {
 
 TEST(
-    MdcTests,
+    MdcTest,
     PutAddsNode
 ) {
     const std::string key("key");
@@ -28,7 +28,7 @@ TEST(
 }
 
 TEST(
-    MdcTests,
+    MdcTest,
     PutsMultiple
 ) {
     const std::string key1("1st");

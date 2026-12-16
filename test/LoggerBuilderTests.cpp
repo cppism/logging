@@ -15,7 +15,7 @@ using cppism::logging::sinks::Terminal;
 namespace {
 
 TEST(
-    LoggerBuilderTests,
+    LoggerBuilderTest,
     Clone
 ) {
     constexpr LogLevel logLevel(LogLevel::Warning);
