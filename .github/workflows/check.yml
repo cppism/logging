@@ -1,0 +1,48 @@
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install packages
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm \
+            cmake ninja \
+            gcc \
+            gtest lcov \
+
+      - name: init
+        run: cmake -B build -G Ninja -DCODE_COVERAGE=ON
+
+      - name: build
+        run: cmake --build build
+
+      - name: test
+        run: ctest --test-dir build/test --output-on-failure
+
+      - run: mkdir -p build/reports/code-coverage
+      - name: code coverage
+        run: |
+          lcov --capture \
+            --directory $GITHUB_WORKSPACE \
+            --no-external \
+            --exclude */test/ \
+            --output-file report.lcov
+          genhtml *.lcov --output-directory html
+        working-directory: build/reports/code-coverage
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build
+          path: |
+            build/reports
+            build/Testing/Temporary/LastTest.log

@@ -1,0 +1,43 @@
+Language: Cpp
+Standard: Latest
+
+ColumnLimit: 120
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Always
+
+FixNamespaceComments: false
+WrapNamespaceBodyWithEmptyLines: Never
+
+PackArguments:
+  BinPack: OnePerLine
+
+PackParameters:
+  BinPack: UseBreakAfter
+  BreakAfter: 1
+
+BreakBeforeTemplateCloser: true
+BreakTemplateDeclarations: Yes
+
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: Empty
+BreakAfterOpenBracketFunction: true
+BreakBeforeCloseBracketFunction: true
+
+BreakConstructorInitializers: AfterColon
+PackConstructorInitializers: Never
+
+BreakAfterOpenBracketIf: true
+BreakBeforeCloseBracketIf: true
+BreakAfterOpenBracketBracedList: true
+BreakBeforeCloseBracketBracedList: true
+IndentCaseLabels: true
+
+BreakAfterOpenBracketLoop: true
+BreakBeforeCloseBracketLoop: true
+
+AlignOperands: DontAlign
+BreakBinaryOperations: RespectPrecedence

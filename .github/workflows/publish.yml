@@ -1,0 +1,60 @@
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  ARTIFACT_NAME: ${{ github.repository_owner }}.${{ github.event.repository.name }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    permissions:
+      contents: write
+    steps:
+      - name: install packages
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm \
+            cmake ninja \
+            gcc \
+            git github-cli \
+
+      - uses: actions/checkout@v7
+
+      - name: init
+        run: |
+          cmake -B build \
+            -G Ninja \
+            -DBUILD_TESTING=OFF \
+
+      - name: pack
+        run: |
+          cmake --build build \
+            --target package_source
+
+      - name: upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/${{ env.ARTIFACT_NAME }}.tar
+          archive: false
+
+      - name: release artifact
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FLAGS=(--repo "${{ github.repository }}")
+          FLAGS+=(--title "${{ github.ref_name }}")
+          if [[ "${{ github.ref_name }}" == *-* ]]; then
+            FLAGS+=(--prerelease)
+          fi
+          FLAGS+=(--draft)
+          gh release create \
+            "${{ github.ref_name }}" \
+            build/${{ env.ARTIFACT_NAME }}.tar \
+            "${FLAGS[@]}"\
